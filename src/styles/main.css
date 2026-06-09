@@ -1,0 +1,217 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@300;400;500;600;700;800&display=swap');
+
+/* ==========================================
+   DESIGN SYSTEM & VARIABLES
+   ========================================== */
+:root {
+  /* Brand Palette */
+  --color-primary: #1800AD;
+  --color-secondary: #EA229D;
+  --color-accent: #E3170A;
+  --color-neutral: #30343F;
+  
+  /* Obsidian Space Theme */
+  --bg-deep: #03030c;
+  --bg-surface: #070719;
+  --bg-card: rgba(14, 14, 35, 0.4);
+  --border-color: rgba(255, 255, 255, 0.08);
+  --border-glow: rgba(234, 34, 157, 0.15);
+  
+  /* Text Palette */
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-tertiary: #64748b;
+  
+  /* Modern Gradients */
+  --grad-electric-magenta: linear-gradient(135deg, #1800AD 0%, #EA229D 100%);
+  --grad-magenta-orange: linear-gradient(135deg, #EA229D 0%, #E3170A 100%);
+  --grad-brand-mesh: linear-gradient(135deg, #1800AD 0%, #EA229D 50%, #E3170A 100%);
+  --grad-dark-overlay: linear-gradient(180deg, rgba(3, 3, 12, 0) 0%, #03030c 100%);
+  --grad-text-glow: linear-gradient(90deg, #ffffff 0%, #94a3b8 100%);
+  
+  /* Fonts */
+  --font-headings: 'Sora', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  
+  /* Shadows & Glassmorphism */
+  --glass-bg: rgba(10, 10, 26, 0.45);
+  --glass-blur: blur(16px) saturate(180%);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.07);
+  --shadow-premium: 0 20px 50px rgba(0, 0, 0, 0.5);
+  --shadow-neon-pink: 0 0 40px rgba(234, 34, 157, 0.2);
+  --shadow-neon-blue: 0 0 40px rgba(24, 0, 173, 0.3);
+  
+  /* Transitions */
+  --transition-smooth: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: all 0.2s ease;
+  
+  /* Layout Spacing */
+  --section-padding: 8rem 2rem;
+  --max-width: 1400px;
+}
+
+/* ==========================================
+   GLOBAL RESETS
+   ========================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+  background-color: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  overflow-x: hidden;
+  background-color: var(--bg-deep);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* Custom Premium Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  border: 2px solid var(--bg-deep);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-secondary);
+}
+
+/* Typography Base */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-headings);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #fff;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition-fast);
+}
+
+li {
+  list-style: none;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+  background: none;
+  border: none;
+  color: inherit;
+  outline: none;
+}
+
+/* ==========================================
+   LAYOUT STRUCTURE
+   ========================================== */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  width: 100%;
+}
+
+.section {
+  padding: var(--section-padding);
+  position: relative;
+  overflow: hidden;
+}
+
+.section-header {
+  max-width: 800px;
+  margin-bottom: 5rem;
+}
+
+.section-tag {
+  font-family: var(--font-headings);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  background: var(--grad-magenta-orange);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+}
+
+.section-title span {
+  background: var(--grad-brand-mesh);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  position: relative;
+}
+
+.section-desc {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Background Ambient Glows (Mesh Backgrounds) */
+.ambient-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(140px);
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.glow-blue {
+  background: var(--color-primary);
+  width: 500px;
+  height: 500px;
+}
+
+.glow-magenta {
+  background: var(--color-secondary);
+  width: 400px;
+  height: 400px;
+}
+
+.glow-orange {
+  background: var(--color-accent);
+  width: 300px;
+  height: 300px;
+}
+
+/* Utilities */
+.text-center { text-align: center; }
+.m-auto { margin: 0 auto; }
+.relative { position: relative; }
+.z-5 { z-index: 5; }
+.z-10 { z-index: 10; }
+.flex { display: flex; }
+.align-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.grid { display: grid; }
